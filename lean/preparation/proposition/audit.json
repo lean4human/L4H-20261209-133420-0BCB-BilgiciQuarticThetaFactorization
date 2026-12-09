@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The indices i.val run from zero to eight, so X 0 represents Z₁ and X 8 represents Z₉.",
+      "clause": "coefficient-ring",
+      "conclusion": "The same formal polynomial ring contains F11, S_Z, each theta generator and the proposed witness q.",
+      "definitions": "ZMod 19 is the field with nineteen elements and MvPolynomial freely adjoins a variable X i for each i in Fin 9.",
+      "dependencies": "The Mathlib polynomial type and finite residue field encode the ring in §6.1, printed page 15.",
+      "hypotheses": "The variables are algebraically independent in R. The only polynomial relations used later enter through the separate ideal ITheta.",
+      "nonvacuity": "Since 19 is prime, the coefficient field has distinct zero and one and the polynomial ring contains nine genuine indeterminates.",
+      "quantifiers": "The coefficient field and the nine variables are fixed throughout. The ambient ring has no universally quantified parameters.",
+      "scope_and_credit": "Bilgici uses this formal ring in §6.1 before defining evaluation on theta products. The frozen existence clause uses that ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For x = −1 the quotient is −1 and the remainder is 18, giving −Z₁. At x = 0 or any multiple of 19 the value is zero.",
+      "clause": "signed-integer-indices",
+      "conclusion": "The definition implements the reflection, negation and shift-by-19 rules of (6.1) on all integer indices.",
+      "definitions": "The nonzero branch represents min(r,19−r) by its zero-based variable index and multiplies by the scalar chosen by the parity of k.",
+      "dependencies": "Integer Euclidean division and the parity of k determine the indexing convention. The rules in (6.1) are on printed page 15.",
+      "hypotheses": "A zero remainder gives the zero polynomial. In the other branch min(r,19−r) is between one and nine.",
+      "nonvacuity": "At x = 1 through 9 the quotient is zero and the remainder names a variable. The index sent to Fin.ofNat is already between zero and eight.",
+      "quantifiers": "The definition takes every integer x. Division and remainder by the positive integer 19 determine a unique pair k and r.",
+      "scope_and_credit": "The signed extension comes from Bilgici’s normalization of theta products in §6.1 and is used inside the formal polynomial ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes both a = 1 and a = 9, whose coefficients are −2 and −18 in the field, respectively.",
+      "clause": "linear-C",
+      "conclusion": "paperC gives the entire linear polynomial C of §6.1 that is subsequently raised to the third power in F11.",
+      "definitions": "The coefficient map C embeds sign(a) times 2 times the field residue of a, and the summand multiplies it by Z a.",
+      "dependencies": "This definition uses the signed Z and the scalar embedding in R. Its source is the display for C on printed page 15.",
+      "hypotheses": "The scalar arithmetic is in ZMod 19. The signed index extension agrees with the paper variables on this interval.",
+      "nonvacuity": "All nine scalar coefficients are nonzero in characteristic 19, and their summands involve distinct indeterminates.",
+      "quantifiers": "The sum is over every integer a in the closed interval from 1 to 9, each index appearing once.",
+      "scope_and_credit": "Bilgici introduces C in §6.1 in the homogeneous variables for the Jacobi dissection used in Proposition 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal pairs are excluded. The index b−a lies in 1 through 8, and a+b lies in 3 through 17, with reflection used above 9.",
+      "clause": "quartic-B",
+      "conclusion": "Distribution of the global −3 across the sum and reduction of its integer coefficients give the same polynomial B.",
+      "definitions": "The coefficient is −3(−1)^(a+b)ab(b²−a²) reduced in the field, with factors Z_a, Z_b, Z_(a+b) and Z_(b−a).",
+      "dependencies": "The display for B in §6.1, printed page 15, follows from the Winquist terms. The Lean definition uses that display directly.",
+      "hypotheses": "The index bounds 1 ≤ a < b ≤ 9 are precisely the bounds of the paper’s sum. The signed extension is applied to each factor.",
+      "nonvacuity": "Every increasing pair contributes a defined degree-four product. The bounds permit a = 1 and b = 2 as the first pair.",
+      "quantifiers": "The Cartesian product of the two closed integer intervals is filtered by a < b, giving each of the 36 increasing pairs once.",
+      "scope_and_credit": "Bilgici’s B is the full homogeneous polynomial from the Winquist dissection, before projecting any weight component.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final variable Z₉ has weight zero and the first variable Z₁ has integer weight 36, which reduces to 17.",
+      "clause": "monomial-weight",
+      "conclusion": "The weight function supplies the additive grading used by weightedHomogeneousComponent for each polynomial monomial.",
+      "definitions": "The function uses j = i.val + 1 and reduces the integer triangular number (9−j)(10−j)/2 to a residue.",
+      "dependencies": "The integer formula is (2.7) on printed page 4. Section 6.1 on printed page 15 specifies the monomial grading.",
+      "hypotheses": "The consecutive factors make division by two exact in the integers. The residue is taken after computing the integer weight.",
+      "nonvacuity": "The nine weights need not be distinct or nonzero for additive grading. The grading admits arbitrary products of the nine variables.",
+      "quantifiers": "Each of the nine variables has one weight in ZMod 19. A monomial uses the sum with multiplicities prescribed by its exponent vector.",
+      "scope_and_credit": "Bilgici uses this grading to track q-exponents modulo 19. Ordinary homogeneous degree in the existence clause uses a separate grading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terms of weight zero and all other residues distinct from 11 are discarded. Exponents whose integer weight is 30 have the selected residue.",
+      "clause": "weight-eleven-component",
+      "conclusion": "F11 is the polynomial defined in Proposition 6.2 and appearing on the dividend side of the factorization question.",
+      "definitions": "weightedHomogeneousComponent weight 11 selects precisely the terms with weighted exponent sum 11 in paperB times paperC cubed.",
+      "dependencies": "The definition uses the weight function and B and C. Proposition 6.2 on printed page 16 defines the component before evaluating it.",
+      "hypotheses": "The grading and the two full polynomials are those already specified. Taking the component commutes with collecting equal monomials.",
+      "nonvacuity": "Proposition 6.2 gives ev(F11) = q³⁰D/P₀⁴ in characteristic 19. D and P₀ are units, so F11 and its class are nonzero by Lemma 7.2.",
+      "quantifiers": "The selected residue class is the fixed element 11 of ZMod 19 and the projection acts on every monomial of the full product.",
+      "scope_and_credit": "Bilgici supplies the weight projection and the evaluated scalar identity. The quotient factorization is the opening clause of Question 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minus sign remains on the product involving 2, 3 and 5. Each triple has three distinct indices in the permitted range.",
+      "clause": "cubic-S-Z",
+      "conclusion": "The cubic S_Z is the specified factor multiplying q in the target and is homogeneous of ordinary degree three.",
+      "definitions": "The polynomial combines the three monomials with signs plus, minus and plus in the free polynomial ring.",
+      "dependencies": "Proposition 7.6 on printed page 19 gives the three terms. Its evaluation formula refers to the series S in §7.",
+      "hypotheses": "All its indices are base representatives between 1 and 9, where their signed extensions equal the corresponding indeterminates.",
+      "nonvacuity": "The three monomials are distinct with nonzero coefficients. Under evaluation the cubic maps to q²¹S with S(0) = 1.",
+      "quantifiers": "The cubic is fixed. Its three index triples are exactly (1,7,8), (2,3,5) and (4,6,9).",
+      "scope_and_credit": "Bilgici’s Proposition 7.6 gives S_Z in the formal variables. O’Brien supplied the evaluated cubic S, its blocks and doubling symmetry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coinciding labels can produce a factor Z₀, and other multiples of 19 also give zero factors. These cases remain in the generator family.",
+      "clause": "integer-theta-ideal",
+      "conclusion": "Membership in ITheta represents the relation generated by the three-term identities with arbitrary polynomial multiples and finite sums.",
+      "definitions": "The three signed products pair a with d, c and b, respectively, with complementary pairs b with c, b with d and c with d. Ideal.span takes their generated ideal.",
+      "dependencies": "Section 7.1 on printed page 18 defines the generators and ideal. Lemma 7.2 shows evaluation vanishes on the ideal.",
+      "hypotheses": "All subscripts are interpreted by the signed extension in (6.1). The four labels may repeat, be negative or be divisible by 19.",
+      "nonvacuity": "Each surviving term is homogeneous of ordinary degree four, so the generated ideal is homogeneous and the unit survives in the quotient.",
+      "quantifiers": "The function domain is the full product of four copies of ℤ. Its range includes every ordered integer quadruple.",
+      "scope_and_credit": "Bilgici applies the Weierstrass three-term identity to this integer family. The target uses the resulting ideal as defined in §7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Projection removes any lower-degree terms of a quartic witness. If the projected witness were zero or in the ideal, the congruence would put F11 in the ideal.",
+      "clause": "existence-in-quotient",
+      "conclusion": "The affirmative direction is F11 − S_Z·q ∈ ITheta, so the frozen proposition states existence of the paper’s requested factorization.",
+      "definitions": "IsHomogeneous 4 gives ordinary total degree four for this nonzero polynomial. Ideal membership of the difference is equality of quotient classes.",
+      "dependencies": "The degree projection uses the grading of the formal ring and the homogeneous generators. Nonvanishing uses Proposition 6.2 and Lemma 7.2.",
+      "hypotheses": "Given a quartic witness in the paper’s phrasing, take its degree-four component. Since F11 has degree seven, S_Z degree three and the ideal homogeneous generators, the degree-seven projection preserves the congruence.",
+      "nonvacuity": "Proposition 6.2 gives a nonzero evaluation for F11 and Lemma 7.2 kills ITheta under evaluation. Hence the zero polynomial cannot serve as the cofactor.",
+      "quantifiers": "There is one existential polynomial q in the fixed ring R. The three conjuncts impose its nonzeroness, degree and the factorization congruence.",
+      "scope_and_credit": "Bilgici poses this algebraic clause in §8, Question 1. The fixed TrureTuring theorem gives a witness with additional weight and quotient-nonzeroness properties. The method questions have their own textual clauses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f04efd73c25e3df00176de010c24f293e3a6c056adb2907d661bac01ff6a7087",
+  "repository": "lean4human/L4H-20261209-133420-0BCB-BilgiciQuarticThetaFactorization",
+  "reviewer_operation": "site-review-Rtezkuul4kJl9WTR6Tcx78HiTfv-m363_Ur5OvvWeRk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover the entire opening algebraic existence clause of §8, Question 1, also posed at the end of §7.3. The ring, signed indices, two input polynomials, monomial grading, weight component, cubic, complete integer generator family and existential congruence are present. The homogeneous theta ideal permits projection to degree seven and Proposition 6.2 with Lemma 7.2 forces the quartic component to be nonzero. Question 1’s remaining phrases ask about the proof method and the role of T-covariance. Questions 2–4 specify separate problems. Bilgici’s evaluated identity and the later TrureTuring factorization have their respective attributions.",
+  "source_digest": "edca455a7d0c18a6000eba1880fe5a37c97d2cb478c80d95261ec1ada485370b",
+  "target_id": "proposition"
+}
