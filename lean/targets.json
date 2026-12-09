@@ -24,6 +24,30 @@
           "value": "theta 商环中的四次陪因子把拆分多项式的权重 11 分量分解为三次式与四次式的乘积，等式由 theta 三项关系推出。应用求值映射，即可把例外分量的陪因子写成 theta 乘积的多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The signed extension vanishes at all multiples of 19. The parity of the Euclidean quotient controls negative indices, and reflection keeps each nonzero remainder in the nine base variables. Repeated theta labels stay in the generating family.",
+        "correspondence": {
+          "conclusion": "There exists a nonzero polynomial of ordinary homogeneous degree four whose product with S_Z has the same class as F11 modulo the three-term theta ideal.",
+          "correspondence": "Zero-based Fin 9, integer sign and remainder, ZMod 19 weights and the ideal span reproduce the source objects. The ordinary degree-seven projection yields a homogeneous quartic witness from any quartic witness for the congruence.",
+          "definitions": "Equations (2.7) and (6.1), §6.1, Proposition 6.2, §7.1 and Proposition 7.6 supply the weights, signed extension, ring, B, C, weight-11 component, integer theta generators and cubic.",
+          "hypotheses": "The coefficient field has characteristic 19, the nine variables are independent, and the three-term ideal uses every ordered integer quadruple with the stated signed subscript convention.",
+          "reviewer": "site-review-Rtezkuul4kJl9WTR6Tcx78HiTfv-m363_Ur5OvvWeRk",
+          "scope": "The finding covers the algebraic existence clause also identified at the end of §7.3. The subsequent requests concern the proof method and the explanatory role of doubling covariance.",
+          "source_statement": "Bilgici’s arXiv:2611.24516v1, §8, Question 1, printed page 20, first sentence through “three-term relations”, asks whether F11 is congruent to a quartic times S_Z modulo ITheta."
+        },
+        "dependencies": "The target defines its ring, polynomials, grading and ideal with Mathlib. The source comparisons use §6.1, Proposition 6.2, Lemma 7.2 and Proposition 7.6. The fixed TrureTuring declaration is used by the proof submission.",
+        "domains": "Coefficients and weight classes use ZMod 19. Nine independent variables use Fin 9, theta labels use four copies of ℤ, and the witness is an element of the full polynomial ring.",
+        "evidence": {
+          "audit_sha256": "4ec6e97d848d2fb10fc65cd4924d0f86252bed2a8e24be0f612de2b84fdd5ea9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f04efd73c25e3df00176de010c24f293e3a6c056adb2907d661bac01ff6a7087"
+        },
+        "nonvacuity": "The ideal is homogeneous for ordinary degree and lies in the evaluation kernel by Lemma 7.2. Proposition 6.2 gives the nonzero value q³⁰D/P₀⁴ for F11. Thus its quartic cofactor cannot have zero class, including after ordinary degree projection.",
+        "preparer": "site-publication-1ccbdc7b603746fbcb6e3a183bfe12250d2d5674",
+        "reviewer": "site-review-Rtezkuul4kJl9WTR6Tcx78HiTfv-m363_Ur5OvvWeRk",
+        "source_sha256": "edca455a7d0c18a6000eba1880fe5a37c97d2cb478c80d95261ec1ada485370b",
+        "target_digest": "5f8f7734fcfc5bc756dc39a026645b344159d1276903f21adf0107b66cbbc1e2"
+      },
       "source": {
         "authors": [
           "Göksal Bilgici"
@@ -34,7 +58,7 @@
         "revision": "1ccbdc7b603746fbcb6e3a183bfe12250d2d5674",
         "sha256": "edca455a7d0c18a6000eba1880fe5a37c97d2cb478c80d95261ec1ada485370b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f8f7734fcfc5bc756dc39a026645b344159d1276903f21adf0107b66cbbc1e2"
     }
   }
